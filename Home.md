@@ -24,7 +24,7 @@ First run
 ```
 This sets up the environment
 
-Validation Package: 
+## Validation Package: 
 Base command:
 ```
 > sdl_validate_efficiency <dataset> 
@@ -34,7 +34,7 @@ Where <dataset> is usually either PU200 or muonGun depending on the sample.
 By default, this runs through the explicit and unified version with 200 events.null
 You can also specify a specific version (including caching version) and a specific number of events.
 ```
-sdl_validate_efficiency <dataset> <Type> <nevents>
+> sdl_validate_efficiency <dataset> <Type> <nevents>
 ```
 Where <Type> = {“explicit”,”unified”,”explicit_cache”, “unified_cache”}
 So for example you can run:
@@ -48,9 +48,9 @@ You can check the most recent validation results broken up by object type
 ## Timing Package
 Similarly, you can run the timing packages in the same way:
 ```
->sdl_timing <dataset> <Type> <nevents>
+> sdl_timing <dataset> <Type> <nevents>
 ```
-So for example sdl_timing PU200 will run all types (explicit and unified with both caching and non-caching) over 200 events. Then, your output will be a final table with the averages. This also runs for multiple streams whenever possible. Your result will look like this:
+So for example `sdl_timing PU200` will run all types (explicit and unified with both caching and non-caching) over 200 events. Then, your output will be a final table with the averages. This also runs for multiple streams whenever possible. Your result will look like this:
 
 So you see the average kernel runtimes per event in each column. The total time per event is shown under “event”. However, we also don’t care about some of these kernels. For example, we expect to have the hits already on the GPU and we also expect a clean pixel Line segment collection. So we exclude these times. The result is shown in “short”. The effective time helps to understand how this “short” time changes when we introduce multistreaming. This is the time we report as our actual time. Though there is some issue with this method, we know it is not exact, but i think it is good enough. 
 
@@ -74,7 +74,7 @@ Mostly you will want to toggle between `-x` and `-c`.
 
 Remember that all memory allocations need to be freed to avoid a memory leak. You can check for leaks using nvprof, which i will talk about later
 
-Sometimes, making fails. Then a hidden log file will be reported to you. You can check this file to see what made the process fail (i usually scan the file for “err” to see whats up). Note, that the code often fails to be made and all you need to do is try again (or sometimes rerun the setup and then retry). IDK why this happens but you’ll figure out what to look for in the log file to see if this is happening or if it is a real issue pretty easily (for example, just this line: collect2: error: ld returned 1 exit status). 
+Sometimes, making fails. Then a hidden log file will be reported to you. You can check this file to see what made the process fail (i usually scan the file for “err” to see whats up). Note, that the code often fails to be made and all you need to do is try again (or sometimes rerun the setup and then retry). IDK why this happens but you’ll figure out what to look for in the log file to see if this is happening or if it is a real issue pretty easily (for example, just this `line: collect2: error: ld returned 1 exit status`). 
  
 When you make the project, you will see the compilation options selected, so you can double check you have made the correct version of the code. 
 
@@ -88,15 +88,15 @@ Like before, dataset = {PU200,muonGun} and nevents is the number of events. Usua
 #### -s
 -s obviously sets the number of streams. Usually set to 1, but should be able to go up to 8 for most versions. The explicit cache version use too much memory at the moment so you can only get up to 4-6 streams. 
 #### -v
--v sets the verbosity level.
+`-v` sets the verbosity level.
 0: prints out nothing but the event number
 1: prints out just the timing information
 2: prints out the timing, timing for each kernel and the object multiplicity. 
 
--v 2 is great for debugging. Usually looking to make sure you have about the same number of objects for the first event. 
+`-v 2` is great for debugging. Usually looking to make sure you have about the same number of objects for the first event. 
 
 #### -w
--w is the writeout. This is usually either 0 or 2. Adding this in makes the code run longer after the objects have been made as you now have to do memory transfers back to the host. This is necessary for the validation. I usually keep it at 0 unless i am actually messing with the validation. 
+`-w` is the writeout. This is usually either 0 or 2. Adding this in makes the code run longer after the objects have been made as you now have to do memory transfers back to the host. This is necessary for the validation. I usually keep it at 0 unless i am actually messing with the validation. 
 
 So all in all, this can be run like
 ```
