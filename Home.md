@@ -7,12 +7,12 @@
 ## Algorithm Basics
 The Phase II geometry makes use of double layered modules. This means that incoming particles will pass through and deposit energy into points in coincidence close together. We look for double hits within a module that are within a window range set by what we can expect the helix to look like for a low (0.8) pt track. 
 If the hits are within this window, we link the two hits into a mini doublet object.
-Similarly, minidoubles in successive layers that are close enough together and have both minidoublets pointing in the same direction can be linked to form segments. Pixel line segments are also imported as segments
+Similarly, minidoublets in successive layers that are close enough together and have both minidoublets pointing in the same direction can be linked to form segments. Pixel line segments are also imported as segments
 
 Afterwards, segments with a shared mini doublet are linked into triplets (T3), which have 3 minidoublets. Triplets that share a minidoublet are linked to make quintuplets (which have 5 mini doublets). These must both pass some criteria that indicates that the angles between the segments are small and that they pass some consistency cuts in the r-z and r-phi planes. These thresholds need to be tuned. 
 
 After these objects are made, we go on to link T5s with pixel line segments (pLS) that point towards the created T5. This constructs the pT5, which is our longest natural object. 
-These objects are cleaned through a duplicate removal step that checks the number of identical hits used between objects and keeps only the one with the best track score (measured from the residuals in r-z and r-phi). The cleaned objects are stored as track candidates (TC) and the T3s, T5s and pLS useds are marked as such. 
+These objects are cleaned through a duplicate removal step that checks the number of identical hits used between objects and keeps only the one with the best track score (measured from the residuals in r-z and r-phi). The cleaned objects are stored as track candidates (TC) and the T3s, T5s and pLS used are marked as such. 
 
 After these are added, we construct pT3s from the T3s and pLSs that remain in the same way. These are once again cleaned amongst themselves, and then if they are cleaned against the pT5 collection. The remaining pT3 objects are added to the TC collection.
 Then we go back to the T5s, clean then again and then add what few extra T5s remain to the TC. Finally, we add in pLS that were not already used in the pT3, pT5 collection. We only add in quintuplet pLS (not the triplets, but triplets can be used in pT5 and pT3 creation) that pass the cleaning. This fills out the TC collection. 
@@ -78,9 +78,12 @@ Mostly you will want to toggle between `-x` and `-c`.
 #### -c 
 -c controls the caching allocator. Without it, we do not use caching. With it, we do. The caching allocator sets aside a chunk of memory after you allocate for the first time. Then, in successive events, instead of freeing your memory, you are actually just sort of resetting it. The space in memory is still reserved so that future allocations run faster. This usually runs slower for the first event but then faster for others. 
 
+#### -l 
+-l toggles on the hit preloading. Currently it takes 2.5 GB for 200 events (about 12 MB per event). This allocates the memory and loads the hits for each event during the setup phase for the run. Then, during run time, the pointer to the hit struct is simply copied for that event. 
+
 Remember that all memory allocations need to be freed to avoid a memory leak. You can check for leaks using nvprof, which i will talk about later
 
-Sometimes, making fails. Then a hidden log file will be reported to you. You can check this file to see what made the process fail (i usually scan the file for “err” to see whats up). Note, that the code often fails to be made and all you need to do is try again (or sometimes rerun the setup and then retry). IDK why this happens but you’ll figure out what to look for in the log file to see if this is happening or if it is a real issue pretty easily (for example, just this `line: collect2: error: ld returned 1 exit status`). 
+Sometimes, making fails. Then a hidden log file will be reported to you. You can check this file to see what made the process fail (i usually scan the file for “err” to see what's up). Note, that the code often fails to be made and all you need to do is try again (or sometimes rerun the setup and then retry). IDK why this happens but you’ll figure out what to look for in the log file to see if this is happening or if it is a real issue pretty easily (for example, just this `line: collect2: error: ld returned 1 exit status`). 
  
 When you make the project, you will see the compilation options selected, so you can double check you have made the correct version of the code. 
 
