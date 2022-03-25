@@ -1,6 +1,7 @@
 # Welcome to the TrackLooper wiki!
 ## Cool Links
 [Memory Usage](https://docs.google.com/spreadsheets/d/1-tDK4nIPlrB-0SoeEbnJlf_lyt-xTZcIhmZGRnR-fnY/edit?usp=sharing)
+
 [Validation numbers](https://docs.google.com/spreadsheets/d/1RGS98NUFv17jSe4R5w2qu6XCqOczH30wNN3FWd92s7U/edit?usp=sharing)
 
 ## Algorithm Basics
