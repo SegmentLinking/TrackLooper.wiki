@@ -1,4 +1,7 @@
 # Welcome to the TrackLooper wiki!
+## Cool Links
+Memory usage: https://docs.google.com/spreadsheets/d/1-tDK4nIPlrB-0SoeEbnJlf_lyt-xTZcIhmZGRnR-fnY/edit?usp=sharing
+Validation numbers: https://docs.google.com/spreadsheets/d/1RGS98NUFv17jSe4R5w2qu6XCqOczH30wNN3FWd92s7U/edit?usp=sharing
 
 ## Algorithm Basics
 The Phase II geometry makes use of double layered modules. This means that incoming particles will pass through and deposit energy into points in coincidence close together. We look for double hits within a module that are within a window range set by what we can expect the helix to look like for a low (0.8) pt track. 
