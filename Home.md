@@ -150,7 +150,7 @@ The sdl code can be run with whatever options you wish. I usually turn of verbos
 
 Individual kernel profiling is done using nvidia compute. Again, after compiling, this is run with the command
 ```
-ncu --set full -o <output_name>> -f --import-source on ./bin/sdl -n 30 -v 0 -i PU200
+ncu --set full -o <output_name> -f --import-source on ./bin/sdl -n 30 -v 0 -i PU200
 ```
 
 The resulting files from these commands can be transferred to your local machine and opened using nvidia's profiling suite. 
