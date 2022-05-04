@@ -143,14 +143,14 @@ This will make it easier to find issues.
 Profiling is done via nsight systems and nvidia compute.
 nsight systems is used to generate a timeline for the gpu commands. After the code is compiled, the timeline is made with the following command
 ```
-nsys profile -f true -o <output_name> --sample=cpu --stats=true --trace=cuda,nvtx ./bin/sdl -n 200 -v 0 -w 0 -s <streams> -i PU200
+nsys profile -f true -o <output_name> --sample=cpu --stats true --trace cuda,nvtx ./bin/sdl -n 2 -v 0 -w 0 -l -i PU200 
 ```
 -f true forces an overwrite of the output file if it already exists
 The sdl code can be run with whatever options you wish. I usually turn of verbosity and ntuple output writing since this is the same condition as timing. You can run as many events as you want to with however many streams. 
 
 Individual kernel profiling is done using nvidia compute. Again, after compiling, this is run with the command
 ```
-ncu --set full -o <output_name> -f --import-source on ./bin/sdl -n 30 -v 0 -i PU200
+ncu --set full -o <output_name> -f --import-source on ./bin/sdl -n 1 -v 0 -i PU200
 ```
 
 The resulting files from these commands can be transferred to your local machine and opened using nvidia's profiling suite. 
