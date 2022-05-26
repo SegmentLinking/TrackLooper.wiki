@@ -131,7 +131,7 @@ There should be no instances of cudaMallocManaged in the explicit versions!
 
 You can also look for race condition or other general issues using cuda-memcheck
 ```
-cuda-memcheck ./bin/sdl -n 1 -v 2 -w 0 -s 1 -I PU200
+cuda-memcheck ./bin/sdl -n 1 -v 2 -w 0 -s 1 -i PU200
 ```
 This should report 0 errors. 
 
