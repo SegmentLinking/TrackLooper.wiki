@@ -1,8 +1,11 @@
 # Welcome to the TrackLooper wiki!
 ## Cool Links
 [Intro slides](https://indico.cern.ch/event/1103637/contributions/4821827/attachments/2453076/4205026/CTD2022_LST.pdf)
+
 [Memory Usage](https://docs.google.com/spreadsheets/d/1-tDK4nIPlrB-0SoeEbnJlf_lyt-xTZcIhmZGRnR-fnY/edit?usp=sharing)
+
 [Segment Linking Agenda](https://docs.google.com/document/d/1LL_RWMkmjMJDmQPQnJRwMv2rmtNc6d3eJC7Nwh2wbPk/edit)
+
 [Validation numbers](https://docs.google.com/spreadsheets/d/1RGS98NUFv17jSe4R5w2qu6XCqOczH30wNN3FWd92s7U/edit?usp=sharing)
 
 ## Algorithm Basics
