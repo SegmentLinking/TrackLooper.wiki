@@ -22,6 +22,17 @@ runTheMatrix.py -w upgrade -n -e -l 35234.0
 ```
 The `[1]` and `[2]` steps need to be run, adjusting the number of events (`-n` flag) accordingly.
 
+In the step2 configuration, the files used for the PU should be noted (see `process.mix.input.fileNames` option), as they will be used in step3 (tracking NTuple production). These files are usually included in the form:
+```
+/store/relval/CMSSW_12_1_0_pre2/RelValMinBias_14TeV/GEN-SIM/113X_mcRun4_realistic_v7_2026D77noPU-v1/10000/0747508c-8d52-4dce-bec6-45305f822532.root
+```
+but can also be downloaded locally for convenience and be used like:
+```
+file:/home/users/phchang/work/lst/samples/CMSSW_12_2_0_pre2/workarea/35234.0_TTbar_14TeV+2026D77PU+TTbar_14TeV_TuneCP5_GenSimHLBeamSpot14+DigiTriggerPU+RecoGlobalPU+HARVESTGlobalPU/relval/CMSSW_12_1_0_pre2/RelValMinBias_14TeV/GEN-SIM/113X_mcRun4_realistic_v7_2026D77noPU-v1/10000/0747508c-8d52-4dce-bec6-45305f822532.root
+```
+
+The above directory contains more PU files downloaded locally by Philip.
+
 ### Gun samples
 The commands of the workflow that produces a muon gun of 10 particles (5 particles + 5 antiparticles) with a flat energy distribution from 0 to 200 GeV can be found with:
 ```
@@ -85,6 +96,13 @@ Finally, after all of the previous adjustments have been made, step `[1]` can be
         -s RAW2DIGI,L1Reco,RECO,RECOSIM,PAT,VALIDATION:@phase2Validation+@miniAODValidation,DQM:@phase2+@miniAODDQM \
         > trackingNTuple.log  2>&1
 ```
-The `--conditions`, `--geometry`, `--era` and `-n` flags should agree with the previous steps run and `--filein` flag should point to the file created on the previous step (step2).
+The `--conditions`, `--geometry`, `--era` and `-n` flags should agree with the previous steps run and `--filein` flag should point to the file created on the previous step (step2). The customization with `extendedContent` is also not strictly needed but is useful because it includes the simhit momentum, which used to be used in some (now commented out) functions within TrackLooper repo.
+
+As mentioned also in the previous section, the PU files used for the creation of the ttbar sample must be included during the production of the tracking NTuple. This is achieved by adding the following options to the above command:
+```
+        --pileup AVE_200_BX_25ns \
+        --pileup_input ${PUFILES}  \
+```
+where `${PUFILES}` are the files mentioned in the step2 config.
 
 The resulting `trackingNtuple.root` file is the one to be used as the input for the [LST Geometry](https://github.com/SegmentLinking/LSTGeometry) and [TrackLooper](https://github.com/SegmentLinking/TrackLooper) repos.
