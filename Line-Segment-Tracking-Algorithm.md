@@ -62,7 +62,7 @@ So for example
 ```sdl_timing PU200```
 will run all types (explicit and unified with both caching and non-caching) over 200 events. Then, your output will be a final table with the averages. This also runs for multiple streams whenever possible. Your result will look like this:
 
-So you see the average kernel runtimes per event in each column. The total time per event is shown under “event”. However, we also don’t care about some of these kernels. For example, we expect to have the hits already on the GPU and we also expect a clean pixel Line segment collection. So we exclude these times. The result is shown in “short”. The effective time helps to understand how this “short” time changes when we introduce multistreaming. This is the time we report as our actual time. Though there is some issue with this method, we know it is not exact, but i think it is good enough. 
+So you see the average kernel runtimes per event in each column. The total time per event is shown under “event”. However, we also don’t care about some of these kernels. For example, we expect to have the hits already on the GPU and we also expect a clean pixel Line segment collection. So we exclude these times. The result is shown in “short”. The effective time helps to understand how this “short” time changes when we introduce multistreaming. This is the time we report as our actual time. Though there is some issue with this method, we know it is not exact, but I think it is good enough. 
 
 Note that both of these packages are located in “efficiency/bin/” if you want to look into the scripts.
 ## Compiling the project
@@ -81,9 +81,6 @@ Mostly you will want to toggle between `-x` and `-c`.
 
 #### -c 
 -c controls the caching allocator. Without it, we do not use caching. With it, we do. The caching allocator sets aside a chunk of memory after you allocate for the first time. Then, in successive events, instead of freeing your memory, you are actually just sort of resetting it. The space in memory is still reserved so that future allocations run faster. This usually runs slower for the first event but then faster for others. 
-
-#### -l 
--l toggles on the hit preloading. Currently it takes 2.5 GB for 200 events (about 12 MB per event). This allocates the memory and loads the hits for each event during the setup phase for the run. Then, during run time, the pointer to the hit struct is simply copied for that event. 
 
 Remember that all memory allocations need to be freed to avoid a memory leak. You can check for leaks using nvprof, which i will talk about later
 
@@ -113,7 +110,7 @@ Like before, dataset = {PU200,muonGun} and nevents is the number of events. Usua
 
 So all in all, this can be run like
 ```
-./bin/sdl -n 1 -v 2 -w 0 -s 1 -I PU200
+./bin/sdl -n 1 -v 2 -w 0 -s 1 -i PU200
 ```
 Which runs 1 PU200 event over 1 stream with object printouts but no validation writeout. Ie, good for debugging.
 
@@ -121,7 +118,7 @@ Which runs 1 PU200 event over 1 stream with object printouts but no validation w
 Before submitting a pull request, you always want to do a quick check to make sure there are no silent runtime errors or memory leaks. 
 For memory leaks, you can run using nvprof. 
 ```
-nvprof ./bin/sdl -n 1 -v 2 -w 0 -s 1 -I PU200
+nvprof ./bin/sdl -n 1 -v 2 -w 0 -s 1 -i PU200
 ```
 This runs the profiler over the code. Note that the usual kernel times will be longer but you do have the individual kernel runtimes from the profiler itself. 
 The output looks like this:
