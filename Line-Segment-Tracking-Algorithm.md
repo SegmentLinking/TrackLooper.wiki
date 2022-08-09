@@ -74,10 +74,7 @@ sdl_make_tracklooper
 ```
 This comes with a list of options listed here:
 You always want to rune with `-m -8` and `-e`, which cleans before you make, sets the PT threshold to 0.8 (which is the preferred value right now) and also runs the track extension code. `-3` is not fully functional. 
-Mostly you will want to toggle between `-x` and `-c`. 
-
-#### -x
--x controls the version of memory management. Without this flag, you are running using unified memory. This means that memory allocations are done using cudaMallocManaged. This command makes use of cudas unified memory management which allocates memory on both the host and device and handles transfers between them. It is useful for getting setup quickly without errors, but also has some overhead. Thus, these times are typically slower than using explicit memory, where you allocate on the device only (using cudaMalloc)  and have to specifically do memory transfers when needed (using cudaMemcpyAsync).
+Mostly you will want to toggle between `-c`.
 
 #### -c 
 -c controls the caching allocator. Without it, we do not use caching. With it, we do. The caching allocator sets aside a chunk of memory after you allocate for the first time. Then, in successive events, instead of freeing your memory, you are actually just sort of resetting it. The space in memory is still reserved so that future allocations run faster. This usually runs slower for the first event but then faster for others. 
