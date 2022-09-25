@@ -79,30 +79,38 @@ Finally, after all of the previous adjustments have been made, step `[1]` can be
 
 ## Tracking NTuple
 ```
-    cmsDriver.py step3  \
-        --conditions auto:phase2_realistic_T21 \
-        --datatier GEN-SIM-RECO,MINIAODSIM,DQMIO \
-        --eventcontent FEVTDEBUGHLT,MINIAODSIM,DQM \
-        --geometry Extended2026D77 \
-        --era Phase2C11I13M9  \
-        -n 10000  \
-        --filein  file:step2.root  \
-        --fileout file:step3.root  \
-        --lazy_download \
-        --nThreads 1 \
-        --customise Validation/RecoTrack/customiseTrackingNtuple.customiseTrackingNtuple \
-        --customise Validation/RecoTrack/customiseTrackingNtuple.extendedContent \
-        --customise_command="process.trackingNtuple.clusterMasks = []" \
-        -s RAW2DIGI,L1Reco,RECO,RECOSIM,PAT,VALIDATION:@phase2Validation+@miniAODValidation,DQM:@phase2+@miniAODDQM \
-        > trackingNTuple.log  2>&1
+cmsDriver.py step3  \
+    --conditions auto:phase2_realistic_T21 \
+    --datatier GEN-SIM-RECO,MINIAODSIM,DQMIO \
+    --eventcontent FEVTDEBUGHLT,MINIAODSIM,DQM \
+    --geometry Extended2026D77 \
+    --era Phase2C11I13M9  \
+    -n 10000  \
+    --filein  file:step2.root  \
+    --fileout file:step3.root  \
+    --lazy_download \
+    --nThreads 1 \
+    --customise Validation/RecoTrack/customiseTrackingNtuple.customiseTrackingNtuple \
+    --customise Validation/RecoTrack/customiseTrackingNtuple.extendedContent \
+    --customise_command="process.trackingNtuple.clusterMasks = []" \
+    -s RAW2DIGI,L1Reco,RECO,RECOSIM,PAT,VALIDATION:@phase2Validation+@miniAODValidation,DQM:@phase2+@miniAODDQM \
+    --no_exec
+
+cmsRun step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM.py > trackingNTuple.log  2>&1
 ```
 The `--conditions`, `--geometry`, `--era` and `-n` flags should agree with the previous steps run and `--filein` flag should point to the file created on the previous step (step2). The customization with `extendedContent` is also not strictly needed but is useful because it includes the simhit momentum, which used to be used in some (now commented out) functions within TrackLooper repo.
 
+### ttbar sample
 As mentioned also in the previous section, the PU files used for the creation of the ttbar sample must be included during the production of the tracking NTuple. This is achieved by adding the following options to the above command:
 ```
         --pileup AVE_200_BX_25ns \
         --pileup_input ${PUFILES}  \
 ```
 where `${PUFILES}` are the files mentioned in the step2 config.
+
+In this case, the resulting configuration file will be named `step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py` and the following line needs to be added to it, before the customizations:
+```
+process.simHitTPAssocProducer.simHitSrc += ["g4SimHits:TrackerHitsPixelBarrelHighTof", "g4SimHits:TrackerHitsPixelEndcapHighTof"]
+```
 
 The resulting `trackingNtuple.root` file is the one to be used as the input for the [LST Geometry](https://github.com/SegmentLinking/LSTGeometry) and [TrackLooper](https://github.com/SegmentLinking/TrackLooper) repos.
