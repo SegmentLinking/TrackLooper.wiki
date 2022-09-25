@@ -114,3 +114,23 @@ process.simHitTPAssocProducer.simHitSrc += ["g4SimHits:TrackerHitsPixelBarrelHig
 ```
 
 The resulting `trackingNtuple.root` file is the one to be used as the input for the [LST Geometry](https://github.com/SegmentLinking/LSTGeometry) and [TrackLooper](https://github.com/SegmentLinking/TrackLooper) repos.
+
+## Notes on resource usage
+Creating the tracking NTuple can be very resource demanding, especially in the case where there is PU. Listed below are some estimations for the disk space, memory and time needed for the producing the **tracking NTuple with 4 threads for 500 events of the PU200 ttbar sample** with different configurations:
+
+* Nominal configuration (instructions above):
+  * Disk space: ~71GB
+  * Memory: ~17GB
+  * Time: ~4h
+
+* Configuration without the `extendedContent` customization:
+  * Disk space: ~14GB
+  * Memory: ~14GB
+  * Time: ~4h
+
+* Configuration without the `extendedContent` customization and dropping the `simhits`:
+  * Disk space: ~5GB
+  * Memory: ~11GB
+  * Time: ~4h
+
+The last configuration does not currently work with our code. However, modifications will be explored so that we no longer do the simhit-to-recohit matching in our code but we instead pass it down from the tracking NTuple.
