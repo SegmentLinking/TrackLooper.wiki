@@ -1,4 +1,4 @@
-# SegmentLinking Sample Generation Wiki
+# Line Segment Tracking Sample Generation Wiki
 ## Setup for CMSSW_12_2_0_pre2 samples
 In a directory of your choice:
 ```
