@@ -1,10 +1,10 @@
 # Line Segment Tracking Sample Generation Wiki
-## Setup for CMSSW_12_2_0_pre2 samples
+## Setup for CMSSW_12_6_3 samples
 In a directory of your choice:
 ```
 source /cvmfs/cms.cern.ch/cmsset_default.sh
-cmsrel CMSSW_12_2_0_pre2
-cd CMSSW_12_2_0_pre2/src
+cmsrel CMSSW_12_6_3
+cd CMSSW_12_6_3/src
 cmsenv
 ```
 
@@ -18,25 +18,27 @@ The `-w` flag results in only the "upgrade" relevant workflows to be shown, the 
 ### ttbar sample
 The commands of the relevant workflow can be found with:
 ```
-runTheMatrix.py -w upgrade -n -e -l 35234.0
+runTheMatrix.py -w upgrade -n -e -l 21034.0
 ```
 The `[1]` and `[2]` steps need to be run, adjusting the number of events (`-n` flag) accordingly.
 
-In the step2 configuration, the files used for the PU should be noted (see `process.mix.input.fileNames` option), as they will be used in step3 (tracking NTuple production). These files are usually included in the form:
+In the step2 configuration, the files used for the PU should be noted (see `process.mix.input.fileNames` option), as they will be used in step3 (tracking NTuple production). These files can be accessed remotely, e.g.:
 ```
-/store/relval/CMSSW_12_1_0_pre2/RelValMinBias_14TeV/GEN-SIM/113X_mcRun4_realistic_v7_2026D77noPU-v1/10000/0747508c-8d52-4dce-bec6-45305f822532.root
+/store/relval/CMSSW_12_3_0_pre5/RelValMinBias_14TeV/GEN-SIM/123X_mcRun4_realistic_v4_2026D88noPU-v1/10000/066fc95d-1cef-4469-9e08-3913973cd4ce.root
 ```
-but can also be downloaded locally for convenience and be used like:
+but they have also been downloaded locally for convenience on phi3 in:
 ```
-file:/home/users/phchang/work/lst/samples/CMSSW_12_2_0_pre2/workarea/35234.0_TTbar_14TeV+2026D77PU+TTbar_14TeV_TuneCP5_GenSimHLBeamSpot14+DigiTriggerPU+RecoGlobalPU+HARVESTGlobalPU/relval/CMSSW_12_1_0_pre2/RelValMinBias_14TeV/GEN-SIM/113X_mcRun4_realistic_v7_2026D77noPU-v1/10000/0747508c-8d52-4dce-bec6-45305f822532.root
+/data2/segmentlinking/PUSamplesForCMSSW1263/CMSSW_12_3_0_pre5/RelValMinBias_14TeV/GEN-SIM/123X_mcRun4_realistic_v4_2026D88noPU-v1/
 ```
-
-The above directory contains more PU files downloaded locally by Philip.
+and can be used by including like this:
+```
+file:/data2/segmentlinking/PUSamplesForCMSSW1263/CMSSW_12_3_0_pre5/RelValMinBias_14TeV/GEN-SIM/123X_mcRun4_realistic_v4_2026D88noPU-v1/066fc95d-1cef-4469-9e08-3913973cd4ce.root
+```
 
 ### Gun samples
 The commands of the workflow that produces a muon gun of 10 particles (5 particles + 5 antiparticles) with a flat energy distribution from 0 to 200 GeV can be found with:
 ```
-runTheMatrix.py -w upgrade -n -e -l 35011.0
+runTheMatrix.py -w upgrade -n -e -l 21011.0
 ```
 The samples that we use have a flat pT distribution. As a result, one should run step [1] with the number of events adjusted and the extra `--no_exec` flag added, so that the configuration is only created and not run. Then, the EDFilter `Pythia8EGun` needs to be changed to [`Pythia8PtGun`](https://github.com/cms-sw/cmssw/blob/master/GeneratorInterface/Pythia8Interface/plugins/Py8PtGun.cc), together with `MaxE` to `MaxPt` and same for the min parameter. The range of pT needs to also change accordingly, along with, possibly, some of the naming in the configuration file.
 
@@ -83,9 +85,9 @@ cmsDriver.py step3  \
     --conditions auto:phase2_realistic_T21 \
     --datatier GEN-SIM-RECO,MINIAODSIM,DQMIO \
     --eventcontent FEVTDEBUGHLT,MINIAODSIM,DQM \
-    --geometry Extended2026D77 \
-    --era Phase2C11I13M9  \
-    -n 10000  \
+    --geometry Extended2026D88 \
+    --era Phase2C17I13M9  \
+    -n -1  \
     --filein  file:step2.root  \
     --fileout file:step3.root  \
     --lazy_download \
