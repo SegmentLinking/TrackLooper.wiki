@@ -37,6 +37,11 @@ and can be used by including like this:
 file:/data2/segmentlinking/PUSamplesForCMSSW1263/CMSSW_12_3_0_pre5/RelValMinBias_14TeV/GEN-SIM/123X_mcRun4_realistic_v4_2026D88noPU-v1/066fc95d-1cef-4469-9e08-3913973cd4ce.root
 ```
 
+rename the output of step 2 by 
+``` 
+mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root
+```
+
 ### Gun samples
 The commands of the workflow that produces a muon gun of 10 particles (5 particles + 5 antiparticles) with a flat energy distribution from 0 to 200 GeV can be found with:
 ```
@@ -112,21 +117,18 @@ As mentioned also in the previous section, the PU files used for the creation of
 ```
 where `${PUFILES}` are the files mentioned in the step2 config.
 
+If you run with the local PU files, you need to manually modify ```process.mix.input.fileName``` part in ```step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py``` to include all the pile up file used in step2. But if you use files from das, you may have to deal with poor connections to fnal file system....
+ 
 In this case, the resulting configuration file will be named `step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py` and the following line needs to be added to it, before the customizations:
 ```
 process.simHitTPAssocProducer.simHitSrc += ["g4SimHits:TrackerHitsPixelBarrelHighTof", "g4SimHits:TrackerHitsPixelEndcapHighTof"]
 ```
 
-rename the output of step 2 by 
-``` 
-mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root
-```
 Then the cmsRun command should change correspondingly 
 ```
 cmsRun step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py > trackingNTuple.log  2>&1
 ```
-If you run with the local PU files, you probably need to manually modify ```process.mix.input.fileName``` part in ```step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py``` to include all the pile up file used in step2. But if you use files from das, you may have to deal with poor connections to fnal file system....
- 
+
 The resulting `trackingNtuple.root` file is the one to be used as the input for the [LST Geometry](https://github.com/SegmentLinking/LSTGeometry) and [TrackLooper](https://github.com/SegmentLinking/TrackLooper) repos.
 
 ## Notes on resource usage
