@@ -117,6 +117,13 @@ In this case, the resulting configuration file will be named `step3_RAW2DIGI_L1R
 process.simHitTPAssocProducer.simHitSrc += ["g4SimHits:TrackerHitsPixelBarrelHighTof", "g4SimHits:TrackerHitsPixelEndcapHighTof"]
 ```
 
+rename the output of step 2 by 
+``` mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root```
+Then the cmsRun command should change correspondingly 
+```
+cmsRun step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py > trackingNTuple.log  2>&1
+```
+
 The resulting `trackingNtuple.root` file is the one to be used as the input for the [LST Geometry](https://github.com/SegmentLinking/LSTGeometry) and [TrackLooper](https://github.com/SegmentLinking/TrackLooper) repos.
 
 ## Notes on resource usage
