@@ -118,12 +118,15 @@ process.simHitTPAssocProducer.simHitSrc += ["g4SimHits:TrackerHitsPixelBarrelHig
 ```
 
 rename the output of step 2 by 
-``` mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root```
+``` 
+mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root
+```
 Then the cmsRun command should change correspondingly 
 ```
 cmsRun step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py > trackingNTuple.log  2>&1
 ```
-
+If you run with the local PU files, you probably need to manually modify ```process.mix.input.fileName``` part in ```step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM_PU.py``` to include all the pile up file used in step2. But if you use files from das, you may have to deal with poor connections to fnal file system....
+ 
 The resulting `trackingNtuple.root` file is the one to be used as the input for the [LST Geometry](https://github.com/SegmentLinking/LSTGeometry) and [TrackLooper](https://github.com/SegmentLinking/TrackLooper) repos.
 
 ## Notes on resource usage
