@@ -147,3 +147,20 @@ Creating the tracking NTuple can be very resource demanding, especially in the c
   * Time: ~4h
 
 The last configuration does not currently work with our code. However, modifications will be explored so that we no longer do the simhit-to-recohit matching in our code but we instead pass it down from the tracking NTuple.
+
+
+## make tracking mtv plots in CMSSW(optional)
+step `[4]` in the workflow creates DQM output root files, which can be used to generate mtv plots.
+run the tracking only for ttbar+pileup. 
+```
+runTheMatrix.py -w upgrade -n -e -l 21034.1
+```
+Following all the steps through `[1]` to `[4]`. Need to rename the output of step `[3]`
+
+```
+mv step3_RAW2DIGI_RECO_VALIDATION_DQM_PU_inDQM.root step4_RECO.root
+```
+Then do the plotting with
+```
+makeTrackValidationPlots.py --extended DQM_V0001_R000000001__Global__CMSSW_X_Y_Z__RECO.root
+```
