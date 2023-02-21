@@ -22,7 +22,9 @@ runTheMatrix.py -w upgrade -n -e -l 21034.0
 ```
 The `[1]` and `[2]` steps need to be run, adjusting the number of events (`-n` flag) accordingly.
 
-After step `[1]`, you need to rename the file ```TTbar_14TeV_TuneCP5_cfi_GEN_SIM.root``` into ```step2_SIM.root``` as step2 input.
+Rename the output of step`[1]` by 
+```mv TTbar_14TeV_TuneCP5_cfi_GEN_SIM.root step2_SIM.root```
+
 
 In the step2 configuration, the files used for the PU should be noted (see `process.mix.input.fileNames` option), as they will be used in step3 (tracking NTuple production). These files can be accessed remotely, e.g.:
 ```
@@ -37,7 +39,7 @@ and can be used by including like this:
 file:/data2/segmentlinking/PUSamplesForCMSSW1263/CMSSW_12_3_0_pre5/RelValMinBias_14TeV/GEN-SIM/123X_mcRun4_realistic_v4_2026D88noPU-v1/066fc95d-1cef-4469-9e08-3913973cd4ce.root
 ```
 
-rename the output of step 2 by 
+rename the output of step `[2]` by 
 ``` 
 mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root
 ```
