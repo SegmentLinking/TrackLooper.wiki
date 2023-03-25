@@ -47,7 +47,7 @@ mv step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT_PU.root step2.root
 ### Gun samples
 The commands of the workflow that produces a muon gun of 10 particles (5 particles + 5 antiparticles) with a flat energy distribution from 0 to 200 GeV can be found with:
 ```
-runTheMatrix.py -w upgrade -n -e -l 21011.0
+runTheMatrix.py -w upgrade -n -e -l 20811.0
 ```
 The samples that we use have a flat pT distribution. As a result, one should run step [1] with the number of events adjusted and the extra `--no_exec` flag added, so that the configuration is only created and not run. Then, the EDFilter `Pythia8EGun` needs to be changed to [`Pythia8PtGun`](https://github.com/cms-sw/cmssw/blob/master/GeneratorInterface/Pythia8Interface/plugins/Py8PtGun.cc), together with `MaxE` to `MaxPt` and same for the min parameter. The range of pT needs to also change accordingly, along with, possibly, some of the naming in the configuration file.
 
