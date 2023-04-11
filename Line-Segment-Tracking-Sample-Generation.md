@@ -49,13 +49,25 @@ The commands of the workflow that produces a muon gun of 10 particles (5 particl
 ```
 runTheMatrix.py -w upgrade -n -e -l 20811.0
 ```
+In order to get a sample of 10 independent particles per event, the line
+```
+AddAntiParticle = cms.bool(True)
+```
+needs to be changed to `False` and the line
+```
+ParticleID = cms.vint32(-13, -13, -13, -13, -13),
+```
+needs to be replaced by
+```
+ParticleID = cms.vint32(13, -13, 13, -13, 13, -13, 13, -13, 13, -13),
+```
 The samples that we use have a flat pT distribution. As a result, one should run step [1] with the number of events adjusted and the extra `--no_exec` flag added, so that the configuration is only created and not run. Then, the EDFilter `Pythia8EGun` needs to be changed to [`Pythia8PtGun`](https://github.com/cms-sw/cmssw/blob/master/GeneratorInterface/Pythia8Interface/plugins/Py8PtGun.cc), together with `MaxE` to `MaxPt` and same for the min parameter. The range of pT needs to also change accordingly, along with, possibly, some of the naming in the configuration file.
 
 For the **muon gun samples**, only the pT ranges are left to change.
 * For the `muonGun` sample (low pT), the pT range is set to `0.5` and `2` GeV.
-* For the `muonGun_highE` sample (high pT), the pT range is set to `0.5` and `50` GeV.
+* For the `muonGun_highPt` sample (high pT), the pT range is set to `0.5` and `50` GeV.
 
-For the **cube samples**, the pT range is set to `0.5` and `50` GeV. Moreover, the line
+For the **cube samples**, the same setups as above (naming convention and pT range) exist. Moreover, the line
 ```
 process.load('IOMC.EventVertexGenerators.VtxSmearedHLLHC_cfi')
 ```
@@ -78,11 +90,11 @@ Use the lines exactly as above for the `cube`(5cm) sample and replace `5` with `
 
 For **pion sample**, the only change with respect to the `muonGun_highE` configuration is that the line
 ```
-ParticleID = cms.vint32(-13, -13, -13, -13, -13),
+ParticleID = cms.vint32(13, -13, 13, -13, 13, -13, 13, -13, 13, -13),
 ```
 needs to be changed to something like
 ```
-ParticleID = cms.vint32(-211, -211, -211),
+ParticleID = cms.vint32(211, -211, 211, -211, 211, -211),
 ```
 i.e. produce 3 charged pions + 3 charged antipions.
 
