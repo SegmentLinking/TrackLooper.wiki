@@ -8,6 +8,8 @@
 
 [Validation numbers](https://docs.google.com/spreadsheets/d/1RGS98NUFv17jSe4R5w2qu6XCqOczH30wNN3FWd92s7U/edit?usp=sharing)
 
+[Timing Summary](https://indico.cern.ch/event/1271290/contributions/5338455/attachments/2627490/4544052/LSTTimingInCMSSW_HLTonGPU_230410.pdf) based on the [4-6-23 tag](https://github.com/SegmentLinking/TrackLooper/releases/tag/4-6-23)
+
 ## Algorithm Basics
 The Phase II geometry makes use of double layered modules. This means that incoming particles will pass through and deposit energy into points in coincidence close together. We look for double hits within a module that are within a window range set by what we can expect the helix to look like for a low (0.8) pt track. 
 If the hits are within this window, we link the two hits into a mini doublet object.
